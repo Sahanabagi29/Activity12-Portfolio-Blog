@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Sahana Bagi, a Computer Science student at REVA University.">
-    <title>Sahana Bagi | Personal Portfolio</title>
+    <title>Sahana Bagi | Portfolio</title>
 
     <style>
         * {
@@ -15,140 +14,120 @@
             scroll-behavior: smooth;
         }
 
-        html {
-            scroll-padding-top: 100px;
-        }
-
         body {
             font-family: Arial, sans-serif;
-            background: #0b1020;
-            color: #f4f5ff;
+            background: #080d20;
+            color: #f4f4ff;
             line-height: 1.7;
-            overflow-x: hidden;
         }
 
         header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: #11182b;
-            padding: 16px 8%;
+            background: #111936;
+            padding: 18px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            border-bottom: 1px solid #27304a;
             flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #28345e;
         }
 
         .logo {
             color: #a78bfa;
-            font-size: 22px;
+            font-size: 23px;
             font-weight: bold;
         }
 
         nav {
             display: flex;
-            align-items: center;
-            justify-content: flex-end;
             flex-wrap: wrap;
-            gap: 12px 20px;
+            gap: 18px;
         }
 
         nav a {
-            color: #e2e8f0;
+            color: white;
             text-decoration: none;
             font-size: 14px;
-            transition: color 0.2s;
         }
 
         nav a:hover {
             color: #a78bfa;
         }
 
-        section {
-            padding: 75px 10%;
-            scroll-margin-top: 80px;
-        }
-
         .hero {
-            min-height: 85vh;
+            min-height: 75vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            background: radial-gradient(circle at top right, #31245f, #0b1020 55%);
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #101a3c, #30205c, #101a3c);
         }
 
-        .tag {
-            color: #a78bfa;
-            font-weight: bold;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-size: 13px;
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            margin-bottom: 12px;
         }
 
-        h1 {
-            font-size: clamp(36px, 7vw, 68px);
-            line-height: 1.15;
-            margin: 18px 0;
-        }
-
-        h1 span, h2 span {
+        .hero h1 span {
             color: #a78bfa;
         }
 
         .hero p {
+            color: #d0d5f5;
             max-width: 650px;
-            color: #cbd5e1;
-            font-size: 18px;
+            margin-bottom: 25px;
         }
 
-        .button {
+        .btn {
             display: inline-block;
-            margin-top: 28px;
-            padding: 12px 24px;
             background: #8b5cf6;
             color: white;
             text-decoration: none;
-            border-radius: 8px;
+            padding: 11px 22px;
+            border-radius: 25px;
+            margin: 5px;
             font-weight: bold;
-            width: fit-content;
-            transition: background 0.2s;
         }
 
-        .button:hover {
-            background: #7c3aed;
+        .btn:hover {
+            background: #6d43d5;
         }
 
-        h2 {
-            font-size: 34px;
-            margin-bottom: 24px;
+        section {
+            padding: 65px 8%;
         }
 
-        .content {
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            color: #b9a2ff;
+            margin-bottom: 30px;
+        }
+
+        .about {
             max-width: 850px;
-            color: #cbd5e1;
-        }
-
-        .info {
-            margin-top: 20px;
-            color: #cbd5e1;
+            margin: auto;
+            text-align: center;
+            color: #d5d9ee;
         }
 
         .cards {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-            margin-top: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
         }
 
         .card {
-            min-width: 0;
-            background: #151e33;
-            border: 1px solid #303b58;
-            padding: 25px;
+            background: #141d3b;
+            padding: 23px;
             border-radius: 14px;
-            transition: transform 0.2s, border-color 0.2s;
+            border: 1px solid #303b69;
+            transition: 0.3s;
         }
 
         .card:hover {
@@ -157,165 +136,89 @@
         }
 
         .card h3 {
-            color: #c4b5fd;
-            margin-bottom: 12px;
+            color: #b9a2ff;
+            margin-bottom: 10px;
         }
 
         .card p {
-            color: #cbd5e1;
-            margin-bottom: 18px;
+            color: #d1d5e8;
+            font-size: 14px;
+            margin-bottom: 14px;
         }
 
-        .card a {
-            color: #a78bfa;
+        .card a,
+        .links a {
+            color: #9ec5ff;
             text-decoration: none;
             font-weight: bold;
-            overflow-wrap: anywhere;
         }
 
-        .card a:hover {
+        .card a:hover,
+        .links a:hover {
             color: #c4b5fd;
             text-decoration: underline;
+        }
+
+        .link-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .link-list a {
+            display: inline-block;
+            background: #222d55;
+            border: 1px solid #46558a;
+            border-radius: 8px;
+            padding: 9px 13px;
+            color: #c5d9ff;
+            font-size: 13px;
         }
 
         .skills {
             display: flex;
+            justify-content: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 25px;
         }
 
         .skill {
-            background: #202b46;
-            color: #ddd6fe;
-            padding: 9px 17px;
+            background: #202b50;
+            border: 1px solid #52618f;
+            padding: 10px 20px;
             border-radius: 25px;
-            border: 1px solid #45416c;
-            font-size: 15px;
+            color: #ded7ff;
         }
 
-        .contact-box {
-            background: #151e33;
-            padding: 28px;
-            border-radius: 14px;
-            border: 1px solid #303b58;
-            max-width: 650px;
-            width: 100%;
+        .contact {
+            text-align: center;
         }
 
-        .contact-box p {
-            color: #cbd5e1;
-        }
-
-        .contact-link {
-            color: #a78bfa;
-            text-decoration: none;
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-link:hover {
-            color: #c4b5fd;
-            text-decoration: underline;
+        .contact p {
+            color: #d1d5e8;
+            margin-bottom: 12px;
         }
 
         footer {
+            background: #111936;
             text-align: center;
-            padding: 25px 6%;
-            color: #94a3b8;
-            background: #11182b;
-            border-top: 1px solid #27304a;
-        }
-
-        footer p + p {
-            margin-top: 5px;
-        }
-
-        a:focus-visible {
-            outline: 2px solid #a78bfa;
-            outline-offset: 4px;
-        }
-
-        @media (max-width: 900px) {
-            header {
-                justify-content: center;
-                flex-direction: column;
-                gap: 12px;
-                padding: 15px 5%;
-            }
-
-            nav {
-                justify-content: center;
-            }
-
-            section {
-                padding-left: 7%;
-                padding-right: 7%;
-            }
+            padding: 22px;
+            color: #b9c1df;
+            border-top: 1px solid #28345e;
         }
 
         @media (max-width: 600px) {
-            html {
-                scroll-padding-top: 125px;
-            }
-
             header {
-                padding: 12px 5%;
-                gap: 10px;
+                justify-content: center;
             }
 
             nav {
-                width: 100%;
                 justify-content: center;
-                gap: 8px 14px;
-            }
-
-            nav a {
-                font-size: 13px;
             }
 
             section {
-                padding: 55px 6%;
-            }
-
-            .hero {
-                min-height: 75vh;
-            }
-
-            h1 {
-                font-size: 36px;
-            }
-
-            h2 {
-                font-size: 28px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-
-            .cards {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-
-            .card {
-                padding: 20px;
-            }
-
-            .contact-box {
-                padding: 20px;
-            }
-
-            footer {
-                font-size: 13px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
+                padding: 50px 6%;
             }
         }
     </style>
@@ -323,9 +226,8 @@
 
 <body>
 
-    <!-- Navigation -->
     <header>
-        <div class="logo">Sahana</div>
+        <div class="logo">Sahana Bagi</div>
 
         <nav>
             <a href="#home">Home</a>
@@ -337,182 +239,153 @@
         </nav>
     </header>
 
-    <!-- Home Section -->
     <section class="hero" id="home">
-        <p class="tag">Welcome to my portfolio</p>
-
         <h1>Hello, I'm <span>Sahana Bagi</span></h1>
 
         <p>
-            A Computer Science student and aspiring software developer
-            who enjoys coding, learning new technologies, and building
-            practical projects.
+            Computer Science Student and Aspiring Software Developer
+            at REVA University. I enjoy learning programming,
+            developing projects and improving my technical skills.
         </p>
 
-        <a class="button" href="#projects">Explore My Projects</a>
+        <a class="btn" href="#about">Explore My Portfolio</a>
+        <a class="btn" href="https://github.com/Sahanabagi29"
+           target="_blank" rel="noopener noreferrer">Visit GitHub</a>
     </section>
 
-    <!-- About Section -->
     <section id="about">
-        <h2>About <span>Me</span></h2>
+        <h2 class="section-title">About Me</h2>
 
-        <div class="content">
+        <div class="about">
             <p>
-                I am a third-semester B.Tech Computer Science and
-                Engineering student at REVA University. I am interested
-                in software development and web development.
-            </p>
-
-            <p class="info">
-                I enjoy learning new technologies, solving programming
-                problems, and building practical projects. I am
-                continuously working to improve my technical knowledge
-                and problem-solving abilities.
-            </p>
-
-            <p class="info">
-                <strong>Student ID:</strong> R25EF231
+                I am Sahana Bagi, a 3rd Semester B.Tech Computer Science
+                and Engineering student at REVA University.
+                I am interested in software development, programming
+                and web technologies.
             </p>
 
             <p>
-                <strong>University:</strong> REVA University
+                I have been developing my skills in C, Java, Python
+                and web development. I enjoy solving coding problems,
+                learning new technologies and building projects
+                that improve my practical knowledge.
             </p>
 
             <p>
-                <strong>Role:</strong> Computer Science Student and
-                Aspiring Software Developer
+                My goal is to become a skilled software developer
+                and continuously grow through learning and practice.
             </p>
         </div>
     </section>
 
-    <!-- Projects Section -->
     <section id="projects">
-        <h2>My <span>Projects</span></h2>
-
-        <p class="content">
-            Here are some of my programming and problem-solving projects.
-        </p>
+        <h2 class="section-title">My Projects</h2>
 
         <div class="cards">
 
             <div class="card">
                 <h3>LeetCode Solutions</h3>
-
                 <p>
-                    A collection of coding solutions written in C.
-                    Includes practice with arrays, strings, searching,
-                    stacks, and linked lists.
+                    A collection of coding problems solved using C.
+                    Includes arrays, strings, searching, stacks
+                    and linked-list problems.
                 </p>
-
                 <a href="https://github.com/Sahanabagi29/leetcode-solutions"
                    target="_blank" rel="noopener noreferrer">
-                    View on GitHub →
+                    View Repository →
                 </a>
             </div>
 
             <div class="card">
-                <h3>HackerRank Portfolio</h3>
-
+                <h3>HackerRank Java Practice</h3>
                 <p>
-                    A Java problem-solving portfolio featuring
-                    algorithmic challenges such as Diagonal Difference,
-                    Dynamic Array, Time Conversion, and Sparse Arrays.
+                    A collection of Java programming challenges
+                    completed as part of my problem-solving practice.
                 </p>
-
                 <a href="https://github.com/Sahanabagi29/HackerRank-3rdSem-Portfolio"
                    target="_blank" rel="noopener noreferrer">
-                    View on GitHub →
+                    View Repository →
                 </a>
             </div>
 
         </div>
     </section>
 
-    <!-- Activities Section -->
     <section id="activities">
-        <h2>My <span>Activities</span></h2>
-
-        <p class="content">
-            My learning journey, practical work, and activities
-            completed as part of Portfolio Building.
-        </p>
+        <h2 class="section-title">My Activities</h2>
 
         <div class="cards">
 
             <div class="card">
-                <h3>Activity 1 – Development Environment Setup</h3>
+                <h3>Development Environment Setup</h3>
                 <p>
-                    Set up Git and Visual Studio Code, cloned a
-                    repository, and installed useful VS Code extensions.
+                    Set up Git and Visual Studio Code, cloned a repository
+                    and installed useful VS Code extensions.
                 </p>
             </div>
 
             <div class="card">
-                <h3>Activity 3 – VS Code Extensions and Collaboration</h3>
+                <h3>VS Code Extensions</h3>
                 <p>
-                    Explored Python and Java extensions, Prettier,
-                    GitLens, and Live Share for coding and collaboration.
+                    Explored useful extensions such as Python, Java,
+                    Prettier, GitLens and Live Share.
                 </p>
             </div>
 
             <div class="card">
-                <h3>Activity 4 – GitHub Repository and Version Control</h3>
+                <h3>GitHub and Version Control</h3>
                 <p>
-                    Created a public GitHub repository and practised
-                    README files, commits, and pull requests.
+                    Created a GitHub repository, worked with README files,
+                    commits and version control.
                 </p>
             </div>
 
             <div class="card">
-                <h3>Activity 5 – Portfolio Website</h3>
+                <h3>Portfolio Website</h3>
                 <p>
-                    Created and published a personal portfolio website
-                    using GitHub Pages.
+                    Learned the basics of creating and publishing
+                    a personal portfolio website using GitHub Pages.
                 </p>
             </div>
 
             <div class="card">
-                <h3>Activity 6 – GitHub Collaboration</h3>
+                <h3>GitHub Collaboration</h3>
                 <p>
-                    Practised GitLens and Live Share collaboration
-                    and worked on a C program with a greet function.
+                    Practised collaboration using GitLens and Live Share
+                    and worked on a C programming task.
                 </p>
             </div>
 
             <div class="card">
-                <h3>Activity 7 – LeetCode Problem Solving</h3>
+                <h3>LeetCode Problem Solving</h3>
                 <p>
-                    Practised nine coding problems using C,
-                    covering arrays, strings, searching, stacks,
-                    and linked lists.
+                    Practised nine coding problems using C and improved
+                    my problem-solving skills.
                 </p>
-
                 <a href="https://github.com/Sahanabagi29/leetcode-solutions"
                    target="_blank" rel="noopener noreferrer">
-                    View Activity 7 Repository →
+                    LeetCode Repository →
                 </a>
             </div>
 
             <div class="card">
-                <h3>Activity 8 – HackerRank Java Practice</h3>
+                <h3>HackerRank Java Practice</h3>
                 <p>
                     Completed five Java programming challenges
-                    to improve problem-solving and programming skills.
+                    to practise coding and logical thinking.
                 </p>
-
                 <a href="https://github.com/Sahanabagi29/HackerRank-3rdSem-Portfolio"
                    target="_blank" rel="noopener noreferrer">
-                    View Activity 8 Repository →
+                    HackerRank Repository →
                 </a>
             </div>
 
             <div class="card">
-                <h3>Activity 9 – LinkedIn Profile</h3>
+                <h3>LinkedIn Profile</h3>
                 <p>
                     Created and improved my LinkedIn profile
-                    to build a professional online presence.
+                    to build my professional online presence.
                 </p>
-
                 <a href="https://www.linkedin.com/in/sahana-bagi-79676938a/"
                    target="_blank" rel="noopener noreferrer">
                     Visit LinkedIn →
@@ -520,20 +393,23 @@
             </div>
 
             <div class="card">
-                <h3>Activity 10 – LinkedIn Networking</h3>
+                <h3>LinkedIn Networking</h3>
                 <p>
-                    Shared a professional reflection, sent an
-                    outreach request, and engaged with professional profiles.
+                    Shared a professional reflection, sent an outreach
+                    request and engaged with professional profiles.
                 </p>
+                <a href="https://www.linkedin.com/in/sahana-bagi-79676938a/"
+                   target="_blank" rel="noopener noreferrer">
+                    LinkedIn Profile →
+                </a>
             </div>
 
             <div class="card">
-                <h3>Activity 11 – Instagram Digital Presence</h3>
+                <h3>Instagram Digital Presence</h3>
                 <p>
-                    Created and shared an Instagram story as part
-                    of building a digital presence.
+                    Used Instagram to share a story and develop
+                    my digital presence.
                 </p>
-
                 <a href="https://www.instagram.com/elori_a29/"
                    target="_blank" rel="noopener noreferrer">
                     Visit Instagram →
@@ -541,35 +417,30 @@
             </div>
 
             <div class="card">
-                <h3>Activity 12 – AI-Assisted Portfolio Blog</h3>
+                <h3>AI-Assisted Portfolio Blog</h3>
                 <p>
-                    Created and refined a personal portfolio website
-                    using AI assistance, HTML, CSS, and GitHub Pages.
+                    Created and refined a personal portfolio blog
+                    with the help of AI tools and GitHub Pages.
                 </p>
 
-                <a href="https://github.com/Sahanabagi29/Activity12-Portfolio-Blog"
-                   target="_blank" rel="noopener noreferrer">
-                    View Activity 12 Repository →
-                </a>
+                <div class="link-list">
+                    <a href="https://github.com/Sahanabagi29/Activity12-Portfolio-Blog"
+                       target="_blank" rel="noopener noreferrer">
+                        Portfolio Repository
+                    </a>
 
-                <br><br>
-
-                <a href="https://sahanabagi29.github.io/Activity12-Portfolio-Blog/"
-                   target="_blank" rel="noopener noreferrer">
-                    Visit Live Portfolio Website →
-                </a>
+                    <a href="https://sahanabagi29.github.io/Activity12-Portfolio-Blog/"
+                       target="_blank" rel="noopener noreferrer">
+                        Live Portfolio Website
+                    </a>
+                </div>
             </div>
 
         </div>
     </section>
 
-    <!-- Skills Section -->
     <section id="skills">
-        <h2>Technical <span>Skills</span></h2>
-
-        <p class="content">
-            Technologies and tools I am learning and practising.
-        </p>
+        <h2 class="section-title">My Skills</h2>
 
         <div class="skills">
             <span class="skill">C</span>
@@ -581,74 +452,59 @@
             <span class="skill">React</span>
             <span class="skill">Git</span>
             <span class="skill">GitHub</span>
+            <span class="skill">Problem Solving</span>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-        <h2>Let's <span>Connect</span></h2>
+    <section id="contact" class="contact">
+        <h2 class="section-title">Connect With Me</h2>
 
-        <div class="contact-box">
+        <p>Thank you for visiting my portfolio!</p>
+        <p>You can connect with me through the links below.</p>
 
-            <p>
-                I'm always happy to connect with fellow students,
-                developers, and technology enthusiasts. Feel free
-                to connect with me for project collaborations,
-                learning opportunities, and professional networking.
-            </p>
+        <div class="link-list" style="justify-content: center;">
 
-            <p class="info">
-                <strong>LinkedIn:</strong>
-                <a class="contact-link"
-                   href="https://www.linkedin.com/in/sahana-bagi-79676938a/"
-                   target="_blank" rel="noopener noreferrer">
-                    Connect with me
-                </a>
-            </p>
+            <a href="https://github.com/Sahanabagi29"
+               target="_blank" rel="noopener noreferrer">
+                GitHub Profile
+            </a>
 
-            <p class="info">
-                <strong>GitHub:</strong>
-                <a class="contact-link"
-                   href="https://github.com/Sahanabagi29"
-                   target="_blank" rel="noopener noreferrer">
-                    Explore my projects
-                </a>
-            </p>
+            <a href="https://www.linkedin.com/in/sahana-bagi-79676938a/"
+               target="_blank" rel="noopener noreferrer">
+                LinkedIn Profile
+            </a>
 
-            <p class="info">
-                <strong>Instagram:</strong>
-                <a class="contact-link"
-                   href="https://www.instagram.com/elori_a29/"
-                   target="_blank" rel="noopener noreferrer">
-                    Visit my Instagram
-                </a>
-            </p>
+            <a href="https://www.instagram.com/elori_a29/"
+               target="_blank" rel="noopener noreferrer">
+                Instagram Profile
+            </a>
 
-            <p class="info">
-                <strong>LeetCode Project:</strong>
-                <a class="contact-link"
-                   href="https://github.com/Sahanabagi29/leetcode-solutions"
-                   target="_blank" rel="noopener noreferrer">
-                    View my solutions
-                </a>
-            </p>
+            <a href="https://github.com/Sahanabagi29/Activity12-Portfolio-Blog"
+               target="_blank" rel="noopener noreferrer">
+                Portfolio Repository
+            </a>
 
-            <p class="info">
-                <strong>HackerRank Project:</strong>
-                <a class="contact-link"
-                   href="https://github.com/Sahanabagi29/HackerRank-3rdSem-Portfolio"
-                   target="_blank" rel="noopener noreferrer">
-                    View my Java practice
-                </a>
-            </p>
+            <a href="https://sahanabagi29.github.io/Activity12-Portfolio-Blog/"
+               target="_blank" rel="noopener noreferrer">
+                Live Portfolio Website
+            </a>
+
+            <a href="https://github.com/Sahanabagi29/leetcode-solutions"
+               target="_blank" rel="noopener noreferrer">
+                LeetCode Repository
+            </a>
+
+            <a href="https://github.com/Sahanabagi29/HackerRank-3rdSem-Portfolio"
+               target="_blank" rel="noopener noreferrer">
+                HackerRank Repository
+            </a>
 
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <p>© 2026 Sahana Bagi | Personal Portfolio</p>
-        <p>Designed with curiosity and a passion for learning.</p>
+        <p>Computer Science Student | REVA University</p>
     </footer>
 
 </body>
